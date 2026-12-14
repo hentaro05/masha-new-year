@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Маши ❄️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(160deg,#071329,#102b50,#071329);
+    color: white;
+    font-family: Georgia,serif;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#8dbaff 1px,transparent 1px);
+    background-size: 80px 80px,120px 120px;
+    background-position: 0 0,40px 30px;
+    opacity: .55;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: .1;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+    padding: 90px 15px 50px;
+}
+
+h1 {
+    font-size: clamp(32px,8vw,48px);
+    color: #d7eaff;
+    text-shadow: 0 0 20px #6aaaff;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #d6e5fa;
+    margin: 18px 0;
+}
+
+button {
+    background: linear-gradient(135deg,#477fca,#244c86);
+    border: 1px solid #9cc9ff;
+    border-radius: 30px;
+    padding: 15px 28px;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 0 20px #3b78c8;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#surprise {
+    display: none;
+    margin-top: 35px;
+    padding: 25px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(180,215,255,.3);
+    border-radius: 20px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(20px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.emoji {
+    font-size: 65px;
+    margin: 20px;
+}
+
+#giftArea {
+    margin-top: 35px;
+}
+
+.gift {
+    font-size: 95px;
+    cursor: pointer;
+    display: inline-block;
+    transition: .5s;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {transform:scale(1.12);}
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(8deg);
+}
+
+#finalGift {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(93,143,205,.18);
+    border: 1px solid #83baff;
+    border-radius: 20px;
+    animation: appear 1s ease;
+}
+
+#finalGift h1 {
+    font-size: 34px;
+}
+
+footer {
+    margin-top: 45px;
+    color: #8caed7;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<div class="emoji">❄️</div>
+
+<h1>Привет, Маша!</h1>
+
+<p>
+У меня для тебя кое-что есть...
+<br>
+Нет, это не домашка по математике.
+</p>
+
+<button onclick="openGift()">
+Открыть сюрприз 🎁
+</button>
+
+<div id="surprise">
+
+<div class="emoji">🎄</div>
+
+<h1>С Новым годом!</h1>
+
+<p>
+Маша, поздравляю тебя с Новым годом!
+Желаю тебе побольше счастья,
+улыбок и хороших моментов.
+</p>
+
+<p>
+Пусть в новом году у тебя всё получается,
+а на гитаре всегда звучат любимые песни.
+Пусть пальцы не устают, струны не рвутся,
+а новые аккорды даются легко.
+</p>
+
+<p>
+Желаю, чтобы проблем было поменьше,
+а поводов для радости — побольше.
+И чтобы каждый день приносил
+что-нибудь хорошее.
+</p>
+
+<p>
+И главное — не забывай отдыхать,
+а то даже Дед Мороз работает
+только раз в год!
+</p>
+
+<div class="emoji">☃️</div>
+
+<p>
+Спасибо за наше общение!
+Рад, что мы познакомились.
+</p>
+
+<p>С Новым годом, Маша! ❤️</p>
+
+<button onclick="showJoke()">
+Ещё один секрет 🤫
+</button>
+
+<p id="joke" style="display:none;">
+Ты официально получила достижение:
+«Пережила ещё один год и сохранила
+своё чувство юмора» 🏆
+</p>
+
+<div id="giftArea">
+<p>А теперь... последний сюрприз!</p>
+
+<div class="gift" onclick="openFinalGift()">
+🎁
+</div>
+
+<p>Нажми на подарок 👆</p>
+
+<div id="finalGift">
+<div class="emoji">💝</div>
+
+<h1>Это тебе, Маша!</h1>
+
+<p>
+Пусть этот маленький подарок
+напомнит тебе, что где-то есть
+человек, который решил сделать
+твой Новый год немного веселее.
+</p>
+
+<p>
+Улыбайся чаще и оставайся собой! ✨
+</p>
+
+<div class="emoji">❄️❤️❄️</div>
+</div>
+
+</div>
+</div>
+
+<footer>
+Создано с новогодним настроением ✨
+</footer>
+
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+function showJoke() {
+    document.getElementById("joke").style.display = "block";
+}
+
+function openFinalGift() {
+    document.getElementById("finalGift").style.display = "block";
+    document.querySelector(".gift").textContent = "🎀";
+}
+
+function makeSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.style.opacity = Math.random() * .8 + .2;
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    document.body.appendChild(snow);
+    setTimeout(() => snow.remove(),13000);
+}
+
+setInterval(makeSnow,180);
+</script>
+
+</body>
+</html>
